@@ -51,7 +51,7 @@ SCHEMA = {
     "variables": {
         "{{subtitle_text}}": "字幕原文或 candidates.json 文本",
         "{{learner_level}}": "学习者 CEFR 水平，例如 B2",
-        "{{max_words}}": "词条数上限，例如 20",
+        "{{max_words}}": "可选最大词条数，0 表示根据视频词汇量动态选择，不设固定上限",
     },
     "commands": {
         "schema": {"args": [], "returns": "本契约 JSON"},
@@ -580,8 +580,8 @@ def build_parser() -> argparse.ArgumentParser:
     link.add_argument("input", help="video URL, subtitle URL, subtitle file, or local media")
     link.add_argument("-o", "--outdir", default=".")
     link.add_argument("--level", default="B2")
-    link.add_argument("--max-words", type=int, default=20)
-    link.add_argument("--top", type=int, default=120)
+    link.add_argument("--max-words", type=int, default=0)
+    link.add_argument("--top", type=int, default=0)
     link.add_argument("--lang", default="en.*")
     link.add_argument("--timeout", type=int, default=180)
     link.add_argument("--ytdlp", default="", help="path to yt-dlp executable")
@@ -602,7 +602,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("parse", parents=[common], help="subtitle -> candidates.json")
     p.add_argument("input")
     p.add_argument("-o", "--output", default="")
-    p.add_argument("--top", type=int, default=120)
+    p.add_argument("--top", type=int, default=0)
     p.add_argument("--min-len", type=int, default=4)
     p.set_defaults(func=cmd_parse)
 
@@ -616,7 +616,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("prompt", parents=[common], help="emit the filled system prompt")
     p.add_argument("--subtitle-file", default="")
     p.add_argument("--level", default="B2")
-    p.add_argument("--max-words", type=int, default=20)
+    p.add_argument("--max-words", type=int, default=0)
     p.add_argument("-o", "--output", default="")
     p.set_defaults(func=cmd_prompt)
 

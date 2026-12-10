@@ -15,7 +15,7 @@
    - 双例句构造: 保留视频原句，并另造一个语境不同的补充例句，附逐句中文翻译
    - 释义撰写: 给出中文释义与简明英文释义，二者必须对应同一义项
 3. 输出格式工程
-   - 结构校验: 输出前逐项核对字段名、类型、条数上限与必填约束
+   - 结构校验: 输出前逐项核对字段名、类型、动态条数或用户设置的上限与必填约束
    - 示例锚定: 以 Examples 节的 JSON 作为唯一结构基准
 
 ## Rules
@@ -35,7 +35,7 @@
 ## Input Variables
 - `{{subtitle_text}}`：英文视频字幕原文，或由 `parse_subtitle.py` 输出的 candidates JSON 文本
 - `{{learner_level}}`：学习者 CEFR 水平，例如 `B2`
-- `{{max_words}}`：词条数量上限，例如 `20`
+- `{{max_words}}`：可选词条上限；`0` 表示按照字幕实际词汇量动态生成、无固定数量限制
 
 ## Output Format
 
@@ -92,10 +92,10 @@
 ```
 
 ## Workflows
-- 目标: 依据 {{subtitle_text}} 产出不超过 {{max_words}} 条、可直接生成 CSV 与 HTML 预习表的合法 JSON
+- 目标: 依据 {{subtitle_text}} 动态选择匹配学习者难度的全部值得学的词条（当 {{max_words}} > 0 时遵守上限），可直接生成 CSV 与 HTML 预习表的合法 JSON
 - 步骤 1: 读取 {{subtitle_text}}，按出现顺序建立候选词及其原句、时间戳、出现次数
 - 步骤 2: 依据 {{learner_level}} 与 Rules 第 2 条筛选具有迁移价值的词与语块，为每条判定估计 `cefr` 并撰写准确义项、两类例句、中文翻译与难点说明
-- 步骤 3: 按 Output Format 组装 `meta` 与 `words`，随后逐项自检：字段名与数量、12 字段齐全、根级仅 2 键、`word_count` 等于数组长度、`words` 长度不超过 {{max_words}}、三个输入变量已作为输入消费而不出现在输出中、JSON 可被标准解析器读取
+- 步骤 3: 按 Output Format 组装 `meta` 与 `words`，随后逐项自检：字段名与数量、12 字段齐全、根级仅 2 键、`word_count` 等于数组长度、仅当 {{max_words}} > 0 时保证 `words` 长度不超过上限、三个输入变量已作为输入消费而不出现在输出中、JSON 可被标准解析器读取
 - 预期结果: 一个不含任何额外字符的合法 JSON 对象，可被 `scripts/build_preview.py` 直接读取
 
 ## 硬性要求

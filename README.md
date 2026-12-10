@@ -10,7 +10,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
-[![Version](https://img.shields.io/badge/version-v1.0.0-green.svg)](https://github.com/grocksdf/video-english-coach/releases)
+[![Version](https://img.shields.io/badge/version-v1.3.0-green.svg)](https://github.com/grocksdf/video-english-coach/releases)
 
 [在线演示](https://grocksdf.github.io/video-english-coach/) · [安装](#快速开始) · [使用示例](#使用示例) · [中文文档](README.md)
 

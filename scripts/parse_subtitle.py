@@ -124,7 +124,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Parse subtitles into vocabulary candidates JSON")
     ap.add_argument("input", help="Path to .srt / .vtt / .ass / .txt")
     ap.add_argument("-o", "--output", default="", help="Output JSON path (default: stdout)")
-    ap.add_argument("--top", type=int, default=120, help="Max candidates (0 = all)")
+    ap.add_argument("--top", type=int, default=0, help="Max candidates (0 = all, default)")
     ap.add_argument("--min-len", type=int, default=4, help="Minimum word length")
     args = ap.parse_args()
 
